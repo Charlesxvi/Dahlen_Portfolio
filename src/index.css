@@ -2,20 +2,20 @@
 
 :root {
   font-family: 'Space Grotesk', sans-serif;
-  color: #f3f0e7;
-  background: #10120e;
+  color: #f4edff;
+  background: #0b0716;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
   font-weight: 400;
-  --ink: #10120e;
-  --paper: #f3f0e7;
-  --muted: #a4a59a;
-  --line: rgba(243, 240, 231, .16);
-  --lime: #c7f464;
-  --orange: #f78b59;
+  --ink: #0b0716;
+  --paper: #f4edff;
+  --muted: #b7a9cd;
+  --line: rgba(231, 216, 255, .18);
+  --lime: #bf9bff;
+  --orange: #f38bff;
   --mono: 'DM Mono', monospace;
 }
 

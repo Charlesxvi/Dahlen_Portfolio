@@ -1,6 +1,8 @@
-# React + TypeScript + Vite
+# Charles Emerson Dahlen Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal portfolio built with React, TypeScript, and Vite.
+
+Repository: https://github.com/Charlesxvi/Dahlen_Portfolio
 
 Currently, two official plugins are available:
 
