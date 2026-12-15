@@ -3,25 +3,30 @@
 :root {
   font-family: 'Space Grotesk', sans-serif;
   color: #f4edff;
-  background: #0b0716;
+  background: #100819;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
   font-weight: 400;
-  --ink: #0b0716;
+  --ink: #100819;
   --paper: #f4edff;
-  --muted: #b7a9cd;
-  --line: rgba(231, 216, 255, .18);
-  --lime: #bf9bff;
-  --orange: #f38bff;
+  --muted: #c2b2dc;
+  --line: rgba(224, 204, 255, .2);
+  --lime: #d0adff;
   --mono: 'DM Mono', monospace;
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; min-height: 100vh; }
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 16% 12%, rgba(108, 52, 164, .3), transparent 34%), radial-gradient(ellipse at 88% 36%, rgba(72, 39, 130, .25), transparent 38%), radial-gradient(ellipse at 48% 82%, rgba(91, 42, 137, .2), transparent 42%), #100819;
+  background-attachment: fixed;
+}
 button, a { font: inherit; }
 button { color: inherit; }
 a { color: inherit; }

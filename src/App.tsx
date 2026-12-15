@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import profilePortrait from './assets/profile-portrait.jpg'
 import davaoFireTrucks from './assets/davao-fire-trucks.jpg'
 import davaoGroupSession from './assets/davao-group-session.jpg'
 import davaoComputerLab from './assets/davao-computer-lab.jpg'
@@ -13,11 +14,6 @@ const pages: { id: Page; label: string }[] = [
   { id: 'home', label: 'Profile' },
   { id: 'projects', label: 'My work' },
   { id: 'tour', label: 'Davao journal' },
-]
-
-const skills = [
-  'TypeScript', 'CSS', 'Java', 'C++', 'Python', 'C#', 'C', 'JavaScript',
-  'HTML', 'MySQL', 'Tailwind CSS', 'Node.js', 'PHP',
 ]
 
 const currentYear = new Date().getFullYear()
@@ -45,12 +41,21 @@ function currentPage(): Page {
 function App() {
   const [page, setPage] = useState<Page>(currentPage)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [selectedPhoto, setSelectedPhoto] = useState<(typeof tourEntries)[number] | null>(null)
+  const lightboxRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
     const syncPage = () => setPage(currentPage())
     window.addEventListener('hashchange', syncPage)
     return () => window.removeEventListener('hashchange', syncPage)
   }, [])
+
+  useEffect(() => {
+    const lightbox = lightboxRef.current
+    if (!lightbox) return
+    if (selectedPhoto && !lightbox.open) lightbox.showModal()
+    if (!selectedPhoto && lightbox.open) lightbox.close()
+  }, [selectedPhoto])
 
   function navigate(nextPage: Page) {
     setPage(nextPage)
@@ -61,7 +66,7 @@ function App() {
     <div className="site-shell">
       <header className="site-header">
         <a className="wordmark" href="#home" onClick={() => navigate('home')} aria-label="Charles Emerson Dahlen home">
-          CD<span>.</span>
+          AJBE<span>.</span>
         </a>
         <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>
           <span />
@@ -82,7 +87,10 @@ function App() {
             <section className="hero-section" aria-labelledby="hero-title">
               <div className="hero-copy">
                 <p className="eyebrow"><span className="signal-dot" /> IT STUDENT · DAVAO CITY</p>
-                <h1 id="hero-title">Charles Emerson<br /><span>Dahlen</span></h1>
+                <div className="hero-heading-row">
+                  <h1 id="hero-title">Charles Emerson<br /><span>Dahlen</span></h1>
+                  <img className="profile-photo" src={profilePortrait} alt="Portrait of Charles Emerson Dahlen" />
+                </div>
                 <p className="hero-lede">Exploring ideas. Making them real.</p>
                 <p className="hero-description">I study Information Technology at Holy Cross of Davao College, where I turn questions into code and keep discovering what thoughtful software can do.</p>
                 <div className="hero-actions">
@@ -115,20 +123,9 @@ function App() {
               </div>
             </section>
 
-            <section className="skills-section section-pad">
-              <div className="section-heading section-heading-inline">
-                <div><p className="eyebrow">02 / TOOLS I WORK WITH</p><h2>My digital <em>toolkit.</em></h2></div>
-                <p className="section-aside">A selection of technologies I&apos;ve practiced.<br />There is always more to learn.</p>
-              </div>
-              <div className="skill-list" aria-label="Programming languages and technologies">
-                {skills.map((skill, index) => <span className="skill-chip" key={skill}><small>{String(index + 1).padStart(2, '0')}</small>{skill}</span>)}
-              </div>
-              <p className="skills-note">Still learning, still adding new tools.</p>
-            </section>
-
             <section className="education-section section-pad">
               <div className="section-heading section-heading-inline">
-                <div><p className="eyebrow">03 / WHERE I HAVE LEARNED</p><h2>My academic <em>path.</em></h2></div>
+                <div><p className="eyebrow">02 / WHERE I HAVE LEARNED</p><h2>My academic <em>path.</em></h2></div>
                 <p className="section-aside">Each stage has helped<br />shape what comes next.</p>
               </div>
               <div className="education-list">
@@ -178,20 +175,50 @@ function App() {
               <div className="tour-stop-grid">
                 {tourEntries.map((entry, index) => (
                   <article className="tour-stop-card" key={entry.title}>
-                    <span className="tour-stop-number">{String(index + 1).padStart(2, '0')}</span>
-                    <div className="tour-stop-image"><img src={entry.image} alt={entry.alt} loading="lazy" decoding="async" /></div>
-                    <div className="tour-stop-content"><span className="tour-location">{entry.location}</span><h3>{entry.title}</h3><p>{entry.caption}</p></div>
+                    <button className="tour-photo-button" type="button" aria-label={`View larger image: ${entry.title}`} onClick={() => setSelectedPhoto(entry)}>
+                      <img src={entry.image} alt={entry.alt} loading="lazy" decoding="async" />
+                      <span className="tour-stop-number">{String(index + 1).padStart(2, '0')}</span>
+                      <span className="tour-stop-content">
+                        <span className="tour-location">{entry.location}</span>
+                        <span className="tour-stop-title">{entry.title}</span>
+                        <span className="tour-stop-caption">{entry.caption}</span>
+                      </span>
+                    </button>
                   </article>
                 ))}
               </div>
             </div>
-            <div className="tour-takeaway"><span className="eyebrow">A THOUGHT I BROUGHT BACK</span><div><p>“AI can make everyday tasks simpler and help us get them done sooner.”</p><span>ONE INSIGHT FROM THE TRIP</span></div></div>
           </section>
         )}
       </main>
 
+      <dialog
+        className="photo-lightbox"
+        ref={lightboxRef}
+        aria-labelledby="lightbox-title"
+        onClose={() => setSelectedPhoto(null)}
+        onCancel={() => setSelectedPhoto(null)}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') setSelectedPhoto(null)
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) setSelectedPhoto(null)
+        }}
+      >
+        {selectedPhoto && (
+          <figure>
+            <button className="lightbox-close" type="button" aria-label="Close photo" onClick={() => setSelectedPhoto(null)}>×</button>
+            <img src={selectedPhoto.image} alt={selectedPhoto.alt} />
+            <figcaption>
+              <strong id="lightbox-title">{selectedPhoto.title}</strong>
+              <span>{selectedPhoto.caption}</span>
+            </figcaption>
+          </figure>
+        )}
+      </dialog>
+
       <footer className="site-footer">
-        <a className="wordmark footer-mark" href="#home" onClick={() => navigate('home')}>CD<span>.</span></a>
+        <a className="wordmark footer-mark" href="#home" onClick={() => navigate('home')}>AJBE<span>.</span></a>
         <p>Learning with purpose. Creating for what&apos;s next.</p>
         <span>© {currentYear} CHARLES EMERSON DAHLEN</span>
       </footer>
